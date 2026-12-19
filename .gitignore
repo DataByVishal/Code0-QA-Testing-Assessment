@@ -35,3 +35,6 @@ t2.py
 dist
 
 /.mypy_cache/
+
+# Local database for the optional website QA application
+/qa_automation/qa_automation.sqlite3

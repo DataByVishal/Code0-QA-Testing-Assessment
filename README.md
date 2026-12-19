@@ -71,6 +71,33 @@ You can also apply this setting to your global Git config:
 git config --global fetch.fsck.badTimezone ignore
 ```
 
+## Website QA Automation
+
+This repository also includes an independent FastAPI dashboard for inspecting public websites and running read-only browser checks. The application heuristically generates checks for page availability, login and signup forms, other forms, visible buttons, and same-site navigation. It does not submit forms or activate page controls; results and history are stored locally in SQLite.
+
+From the repository root, install the app's separate dependencies and its Chromium browser:
+
+```shell
+python -m pip install -r qa_automation/requirements.txt
+python -m playwright install chromium
+```
+
+Start the dashboard:
+
+```shell
+python -m uvicorn qa_automation.app:app --reload
+```
+
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000), enter a public HTTP or HTTPS website URL, and start a test run. The dashboard shows recent results, pass/fail statistics, and downloadable detailed JSON reports. Local, private, and reserved IP destinations are blocked, including browser redirects and subresource requests. Checks are heuristic and are not a substitute for application-specific tests or authorization to test a website.
+
+Run the backend and API tests with:
+
+```shell
+python -m pytest qa_automation/tests -q
+```
+
+The QA application's dependencies are isolated in `qa_automation/requirements.txt`; they are not added to the Requests library's package dependencies.
+
 ---
 
 [![Kenneth Reitz](https://raw.githubusercontent.com/psf/requests/main/ext/kr.png)](https://kennethreitz.org) [![Python Software Foundation](https://raw.githubusercontent.com/psf/requests/main/ext/psf.png)](https://www.python.org/psf)
